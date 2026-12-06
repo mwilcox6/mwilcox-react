@@ -9,8 +9,6 @@ function TodoList({
   onUpdateTodo,
 }) {
   const filteredTodoList = useMemo(function () {
-    console.log(`Recalculating filtered todos (v${dataVersion})`);
-
     return {
       version: dataVersion,
       todos: todoList.filter(function (todo) {

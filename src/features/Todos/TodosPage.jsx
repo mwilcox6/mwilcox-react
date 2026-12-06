@@ -24,7 +24,6 @@ function TodosPage({ token }) {
   const [dataVersion, setDataVersion] = useState(0);
 
   const invalidateCache = useCallback(function () {
-    console.log('Invalidating memo cache after todo mutation');
     setDataVersion(function (previousVersion) {
       return previousVersion + 1;
     });
