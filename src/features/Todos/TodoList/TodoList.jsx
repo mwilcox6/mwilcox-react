@@ -13,21 +13,40 @@ function TodoList({
     return {
       version: dataVersion,
       todos: todoList.filter(function (todo) {
-        if (statusFilter === 'active') {
-          return !todo.isCompleted;
-        }
+        switch (statusFilter) {
+          case 'active':
+            return !todo.isCompleted;
 
-        if (statusFilter === 'completed') {
-          return todo.isCompleted;
-        }
+          case 'completed':
+            return todo.isCompleted;
 
-        return true;
+          case 'all':
+          default:
+            return true;
+        }
       }),
     };
   }, [todoList, dataVersion, statusFilter]);
 
+  let emptyMessage;
+
+  switch (statusFilter) {
+    case 'active':
+      emptyMessage = "No active todos. You're all caught up!";
+      break;
+
+    case 'completed':
+      emptyMessage = 'No completed todos yet.';
+      break;
+
+    case 'all':
+    default:
+      emptyMessage = 'No todos have been added yet.';
+      break;
+  }
+
   if (filteredTodoList.todos.length === 0) {
-    return <p>No todos found for this filter.</p>;
+    return <p>{emptyMessage}</p>;
   }
 
   return (
