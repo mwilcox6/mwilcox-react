@@ -1,0 +1,39 @@
+.navigation {
+  color: var(--color-muted);
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.link {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  font-weight: normal;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: #b995c9;
+}
+
+.active {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .navigation {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .link {
+    font-size: 0.85rem;
+  }
+}

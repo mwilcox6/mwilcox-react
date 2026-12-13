@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import TextInputWithLabel from '../../shared/TextInputWithLabel.jsx';
 import { isValidTodoTitle } from '../../utils/todoValidation.js';
+import styles from '../../shared/Form.module.css';
 
 function TodoForm({ onAddTodo }) {
 
@@ -26,7 +27,7 @@ function TodoForm({ onAddTodo }) {
   };
 
   return (
-    <form onSubmit={handleAddTodo}>
+    <form className={styles.formCard} onSubmit={handleAddTodo}>
       <TextInputWithLabel
         ref={inputRef}
         elementId="todoTitle"

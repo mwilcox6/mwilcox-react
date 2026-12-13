@@ -1,4 +1,6 @@
 
+import styles from './TodoControls.module.css';
+
 function SortBy({
   sortBy,
   sortDirection,
@@ -6,7 +8,7 @@ function SortBy({
   onSortDirectionChange,
 }) {
   return (
-    <div>
+    <div className={styles.sortControls}>
       <div>
         <label htmlFor="sortBy">Sort by:</label>
         <select

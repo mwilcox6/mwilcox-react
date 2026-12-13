@@ -1,5 +1,5 @@
 
-import './App.css';
+import styles from './App.module.css';
 import { Routes, Route } from 'react-router';
 import Header from './shared/Header.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -12,7 +12,7 @@ import RequireAuth from './components/RequireAuth.jsx';
 
 function App() {
   return (
-    <div>
+    <div className={styles.app}>
       <Header />
 
       <main>

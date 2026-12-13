@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import TextInputWithLabel from '../../../shared/TextInputWithLabel.jsx';
 import { isValidTodoTitle } from '../../../utils/todoValidation.js';
+import styles from './TodoListItem.module.css';
 
 function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -30,7 +31,7 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
 
   return (
     <li>
-      <form onSubmit={handleUpdate}>
+      <form className={styles.todoItemForm} onSubmit={handleUpdate}>
         {isEditing ? (
           <>
             <TextInputWithLabel
@@ -57,6 +58,7 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
             <input
               type="checkbox"
               checked={todo.isCompleted}
+              aria-label={`Mark "${todo.title}" as completed`}
               onChange={() => onCompleteTodo(todo.id)}
             />
 

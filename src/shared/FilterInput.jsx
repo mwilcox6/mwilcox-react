@@ -1,7 +1,9 @@
 
+import styles from './TodoControls.module.css';
+
 function FilterInput({ filterTerm, onFilterChange }) {
   return (
-    <div>
+    <div className={styles.controlField}>
       <label htmlFor="filterInput">Search todos:</label>
       <input
         id="filterInput"

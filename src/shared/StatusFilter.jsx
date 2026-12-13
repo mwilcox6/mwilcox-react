@@ -1,5 +1,6 @@
 
 import { useSearchParams } from 'react-router';
+import styles from './TodoControls.module.css';
 
 function StatusFilter() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -21,7 +22,7 @@ function StatusFilter() {
   }
 
   return (
-    <div>
+    <div className={styles.controlField}>
       <label htmlFor="status-filter">Filter todos:</label>
       <select
         id="status-filter"

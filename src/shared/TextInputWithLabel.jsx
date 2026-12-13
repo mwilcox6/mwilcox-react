@@ -8,6 +8,7 @@ function TextInputWithLabel({
     name,
     placeholder,
     required,
+    maxLength = 200,
 }) 
 
 {
@@ -21,6 +22,7 @@ function TextInputWithLabel({
         name={name}
         placeholder={placeholder}
         required={required}
+        maxLength={maxLength}
         value={value}
         onChange={onChange}
       />
