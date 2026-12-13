@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext.jsx';
+import styles from '../shared/Form.module.css';
 
 function Logon() {
   const [email, setEmail] = useState('');
@@ -35,7 +36,7 @@ function Logon() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={styles.formCard} onSubmit={handleSubmit}>
       {authError && <p>{authError}</p>}
 
       <div>

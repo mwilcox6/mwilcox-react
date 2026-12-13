@@ -1,0 +1,168 @@
+.app {
+  min-height: 100vh;
+}
+
+.app main {
+  width: min(100% - 40px, 1050px);
+  margin: 40px auto;
+}
+
+.app h2 {
+  color: var(--color-text);
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin-bottom: 20px;
+  letter-spacing: -0.03em;
+}
+
+.app h3 {
+  color: var(--color-text);
+  margin-bottom: 12px;
+}
+
+.app p {
+  color: var(--color-muted);
+}
+
+.app main > section,
+.app main > article {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.app label {
+  display: block;
+  color: #e2d8ca;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.app input:not([type="checkbox"]),
+.app select,
+.app textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--color-control);
+  color: var(--color-text);
+  margin-bottom: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app input:not([type="checkbox"]):focus,
+.app select:focus,
+.app textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(120, 81, 138, 0.22);
+}
+
+.app input:not([type="checkbox"])::placeholder {
+  color: #92949d;
+}
+
+.app input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  flex: 0 0 18px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.app input[type="checkbox"]:hover {
+  accent-color: var(--color-hover);
+}
+
+.app button {
+  min-height: 44px;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-weight: 650;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.app button:hover:not(:disabled) {
+  background: var(--color-hover);
+  color: #ffffff;
+}
+
+.app button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.app [role="alert"] {
+  color: #fecaca;
+  background: #3a2029;
+  border: 1px solid #71333e;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.app main > p {
+  margin: 12px 0;
+}
+
+.app main a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.app main a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+.app main dl,
+.app main .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.app main dl > div,
+.app main .stat-card {
+  padding: 18px;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.app main dt {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.app main dd {
+  color: var(--color-text);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .app main {
+    width: min(100% - 28px, 1050px);
+    margin: 24px auto;
+  }
+
+  .app main > section,
+  .app main > article {
+    padding: 20px;
+  }
+
+  .app h2 {
+    font-size: 1.45rem;
+  }
+}

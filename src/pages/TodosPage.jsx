@@ -15,6 +15,7 @@ import {
   initialTodoState,
   TODO_ACTIONS,
 } from '../reducers/todoReducer.js';
+import styles from './TodosPage.module.css';
 
 function TodosPage() {
   const { token } = useAuth();
@@ -305,7 +306,7 @@ function TodosPage() {
   }
 
   return (
-    <section className="todos-page">
+    <section className={styles.todosPage}>
       <h2>My Todos</h2>
 
       {error && (
@@ -369,7 +370,7 @@ function TodosPage() {
 
       <TodoForm onAddTodo={addTodo} />
 
-      <div className="todo-pagination">
+      <div className={styles.pagination}>
         <button
           type="button"
           onClick={function () {

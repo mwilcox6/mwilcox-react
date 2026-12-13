@@ -2,6 +2,8 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { useLocation, useNavigate } from 'react-router';
+import formStyles from '../shared/Form.module.css';
+import styles from './LoginPage.module.css';
 
 function LoginPage() {
   const [email, setEmail] = useState('');
@@ -54,7 +56,10 @@ function LoginPage() {
   }
 
   return (
-    <form className="login-page-form" onSubmit={handleSubmit}>
+    <form
+      className={`${formStyles.formCard} ${styles.loginForm}`}
+      onSubmit={handleSubmit}
+    >
       <h2>Log In</h2>
 
       {authError && <p role="alert">{authError}</p>}

@@ -1,0 +1,14 @@
+.formCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 700px) {
+  .formCard {
+    padding: 20px;
+  }
+}
