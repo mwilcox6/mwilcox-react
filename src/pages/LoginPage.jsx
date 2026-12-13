@@ -44,7 +44,7 @@ function LoginPage() {
       } else {
         setAuthError(result.error);
       }
-    } catch (error) {
+    } catch {
       setAuthError('Unable to log in. Please try again.');
     } finally {
       setIsLoggingOn(false);
@@ -71,6 +71,7 @@ function LoginPage() {
           id="email"
           value={email}
           onChange={handleEmailChange}
+          maxLength={254}
           required
         />
       </div>
@@ -82,6 +83,7 @@ function LoginPage() {
           id="password"
           value={password}
           onChange={handlePasswordChange}
+          maxLength={128}
           required
         />
       </div>

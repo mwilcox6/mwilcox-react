@@ -311,7 +311,7 @@ function TodosPage() {
 
       {error && (
         <div>
-          <p>{error}</p>
+          <p role="alert">{error}</p>
           <button
             type="button"
             onClick={function () {
@@ -325,7 +325,7 @@ function TodosPage() {
 
       {filterError && (
         <div>
-          <p>{filterError}</p>
+          <p role="alert">{filterError}</p>
 
           <button
             type="button"
