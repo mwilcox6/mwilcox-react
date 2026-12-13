@@ -81,6 +81,12 @@ Open the local URL printed by Vite (usually `http://localhost:5173/`). Todo and 
 - Todo and authentication data are managed through the app's API rather than browser-only storage.
 - Text inputs limit todo titles to 200 characters, email addresses to 254 characters, and passwords to 128 characters.
 
+## Needs Improvement
+
+- Add automated component and end-to-end tests.
+- Expand keyboard interaction and accessibility testing.
+- Allow users to choose the number of todos shown per page.
+- Provide a demo environment with documented API setup.
 
 ## License
 
