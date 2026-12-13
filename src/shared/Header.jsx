@@ -1,16 +1,17 @@
 
 import { useAuth } from '../contexts/AuthContext.jsx';
 import Logoff from '../features/Logoff.jsx';
+import Navigation from './Navigation.jsx';
 
 function Header() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <div>
+    <header>
       <h1>Todo Do List Application</h1>
-
+      <Navigation />
       {isAuthenticated && <Logoff />}
-    </div>
+    </header>
   );
 }
 

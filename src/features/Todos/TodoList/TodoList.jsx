@@ -5,6 +5,7 @@ import TodoListItem from './TodoListItem.jsx';
 function TodoList({
   todoList,
   dataVersion,
+  statusFilter,
   onCompleteTodo,
   onUpdateTodo,
 }) {
@@ -12,28 +13,55 @@ function TodoList({
     return {
       version: dataVersion,
       todos: todoList.filter(function (todo) {
-        return !todo.isCompleted;
+        switch (statusFilter) {
+          case 'active':
+            return !todo.isCompleted;
+
+          case 'completed':
+            return todo.isCompleted;
+
+          case 'all':
+          default:
+            return true;
+        }
       }),
     };
-  }, [todoList, dataVersion]);
+  }, [todoList, dataVersion, statusFilter]);
+
+  let emptyMessage;
+
+  switch (statusFilter) {
+    case 'active':
+      emptyMessage = "No active todos. You're all caught up!";
+      break;
+
+    case 'completed':
+      emptyMessage = 'No completed todos yet.';
+      break;
+
+    case 'all':
+    default:
+      emptyMessage = 'No todos have been added yet.';
+      break;
+  }
+
+  if (filteredTodoList.todos.length === 0) {
+    return <p>{emptyMessage}</p>;
+  }
 
   return (
-    filteredTodoList.todos.length === 0 ? (
-      <p>Add todo above to get started</p>
-    ) : (
-      <ul>
-        {filteredTodoList.todos.map(function (todo) {
-          return (
-            <TodoListItem
-              key={todo.id}
-              todo={todo}
-              onCompleteTodo={onCompleteTodo}
-              onUpdateTodo={onUpdateTodo}
-            />
-          );
-        })}
-      </ul>
-    )
+    <ul>
+      {filteredTodoList.todos.map(function (todo) {
+        return (
+          <TodoListItem
+            key={todo.id}
+            todo={todo}
+            onCompleteTodo={onCompleteTodo}
+            onUpdateTodo={onUpdateTodo}
+          />
+        );
+      })}
+    </ul>
   );
 }
 
