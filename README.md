@@ -24,7 +24,21 @@ A React todo list app built with Vite. Users can sign in to manage and organize 
 
 ## Screenshots
 
-Screenshots are not included in the repository yet.
+### Login
+
+![Login page](<screenshots/Screenshot 2026-12-13 at 15.55.49.png>)
+
+### Todos
+
+![Todos page](<screenshots/Screenshot 2026-12-13 at 15.56.26.png>)
+
+### About
+
+![About page](<screenshots/Screenshot 2026-12-13 at 15.56.31.png>)
+
+### Profile
+
+![Profile page](<screenshots/Screenshot 2026-12-13 at 15.56.36.png>)
 
 ## Installation
 
@@ -67,13 +81,6 @@ Open the local URL printed by Vite (usually `http://localhost:5173/`). Todo and 
 - Todo and authentication data are managed through the app's API rather than browser-only storage.
 - Text inputs limit todo titles to 200 characters, email addresses to 254 characters, and passwords to 128 characters.
 
-## Future Improvements
-
-- Add screenshots of the main pages and todo workflows.
-- Add automated component and end-to-end tests.
-- Improve keyboard interaction and accessibility testing.
-- Add user-facing pagination controls for selecting the number of todos per page.
-- Provide a demo environment with a documented API setup.
 
 ## License
 
