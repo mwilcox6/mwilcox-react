@@ -21,7 +21,7 @@ function StatusFilter() {
   }
 
   return (
-    <div>
+    <div className="todo-control-field">
       <label htmlFor="status-filter">Filter todos:</label>
       <select
         id="status-filter"

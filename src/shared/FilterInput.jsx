@@ -1,7 +1,7 @@
 
 function FilterInput({ filterTerm, onFilterChange }) {
   return (
-    <div>
+    <div className="todo-control-field">
       <label htmlFor="filterInput">Search todos:</label>
       <input
         id="filterInput"

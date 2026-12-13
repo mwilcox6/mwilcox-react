@@ -6,7 +6,7 @@ function SortBy({
   onSortDirectionChange,
 }) {
   return (
-    <div>
+    <div className="todo-sort-controls">
       <div>
         <label htmlFor="sortBy">Sort by:</label>
         <select

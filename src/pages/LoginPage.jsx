@@ -54,7 +54,7 @@ function LoginPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="login-page-form" onSubmit={handleSubmit}>
       <h2>Log In</h2>
 
       {authError && <p role="alert">{authError}</p>}

@@ -305,7 +305,7 @@ function TodosPage() {
   }
 
   return (
-    <section>
+    <section className="todos-page">
       <h2>My Todos</h2>
 
       {error && (
@@ -369,7 +369,7 @@ function TodosPage() {
 
       <TodoForm onAddTodo={addTodo} />
 
-      <div>
+      <div className="todo-pagination">
         <button
           type="button"
           onClick={function () {

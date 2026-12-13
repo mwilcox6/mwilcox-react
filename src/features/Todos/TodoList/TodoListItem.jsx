@@ -30,7 +30,7 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
 
   return (
     <li>
-      <form onSubmit={handleUpdate}>
+      <form className="todo-item-form" onSubmit={handleUpdate}>
         {isEditing ? (
           <>
             <TextInputWithLabel
@@ -57,6 +57,7 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
             <input
               type="checkbox"
               checked={todo.isCompleted}
+              aria-label={`Mark "${todo.title}" as completed`}
               onChange={() => onCompleteTodo(todo.id)}
             />
 
