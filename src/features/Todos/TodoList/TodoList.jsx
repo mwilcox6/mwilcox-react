@@ -5,6 +5,7 @@ import TodoListItem from './TodoListItem.jsx';
 function TodoList({
   todoList,
   dataVersion,
+  statusFilter,
   onCompleteTodo,
   onUpdateTodo,
 }) {
@@ -12,28 +13,36 @@ function TodoList({
     return {
       version: dataVersion,
       todos: todoList.filter(function (todo) {
-        return !todo.isCompleted;
+        if (statusFilter === 'active') {
+          return !todo.isCompleted;
+        }
+
+        if (statusFilter === 'completed') {
+          return todo.isCompleted;
+        }
+
+        return true;
       }),
     };
-  }, [todoList, dataVersion]);
+  }, [todoList, dataVersion, statusFilter]);
+
+  if (filteredTodoList.todos.length === 0) {
+    return <p>No todos found for this filter.</p>;
+  }
 
   return (
-    filteredTodoList.todos.length === 0 ? (
-      <p>Add todo above to get started</p>
-    ) : (
-      <ul>
-        {filteredTodoList.todos.map(function (todo) {
-          return (
-            <TodoListItem
-              key={todo.id}
-              todo={todo}
-              onCompleteTodo={onCompleteTodo}
-              onUpdateTodo={onUpdateTodo}
-            />
-          );
-        })}
-      </ul>
-    )
+    <ul>
+      {filteredTodoList.todos.map(function (todo) {
+        return (
+          <TodoListItem
+            key={todo.id}
+            todo={todo}
+            onCompleteTodo={onCompleteTodo}
+            onUpdateTodo={onUpdateTodo}
+          />
+        );
+      })}
+    </ul>
   );
 }
 
